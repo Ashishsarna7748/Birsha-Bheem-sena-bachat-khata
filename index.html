@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birsha Bheem Sena Bachat Khata</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#183526}
+header{background:#176b43;color:white;text-align:center;padding:22px 10px}
+header h2{margin:5px;font-size:21px}
+main{padding:15px;max-width:600px;margin:auto}
+.card{background:white;padding:16px;margin:13px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+h3{margin-top:0;color:#176b43}
+input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #bbb;font-size:16px}
+button{background:#176b43;color:white;border:0;font-weight:bold}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#e1f2e7;padding:15px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:20px;margin-top:8px}
+.item{padding:10px;border-bottom:1px solid #ddd}
+.small{font-size:13px;color:#666}
+.danger{background:#a52a2a}
+</style>
+</head>
+<body>
+<header>
+<h2>🌿 Birsha Bheem Sena</h2>
+<h3 style="color:white">बचत खाता</h3>
+<p>सदस्य बचत एवं लेन-देन प्रबंधन</p>
+</header>
+
+<main>
+<div class="stats">
+<div class="stat">कुल जमा<b id="total">₹0</b></div>
+<div class="stat">कुल निकासी<b id="withdraw">₹0</b></div>
+<div class="stat">शेष राशि<b id="balance">₹0</b></div>
+<div class="stat">कुल सदस्य<b id="count">0</b></div>
+</div>
+
+<div class="card">
+<h3>➕ नया सदस्य जोड़ें</h3>
+<input id="name" placeholder="सदस्य का पूरा नाम">
+<input id="phone" placeholder="मोबाइल नंबर" type="tel">
+<button onclick="addMember()">सदस्य जोड़ें</button>
+</div>
+
+<div class="card">
+<h3>💰 जमा / निकासी दर्ज करें</h3>
+<select id="member">
+<option value="">सदस्य चुनें</option>
+</select>
+<select id="type">
+<option value="जमा">जमा राशि</option>
+<option value="निकासी">निकासी राशि</option>
+</select>
+<input id="amount" type="number" min="1" placeholder="राशि रुपये में">
+<button onclick="addTransaction()">रिकॉर्ड सेव करें</button>
+</div>
+
+<div class="card">
+<h3>👥 सदस्य सूची</h3>
+<div id="members">अभी कोई सदस्य नहीं है।</div>
+</div>
+
+<div class="card">
+<h3>📒 लेन-देन का रिकॉर्ड</h3>
+<div id="history">अभी कोई रिकॉर्ड नहीं है।</div>
+</div>
+</main>
+
+<script>
+let members=JSON.parse(localStorage.getItem("members")||"[]");
+let transactions=JSON.parse(localStorage.getItem("transactions")||"[]");
+
+function save(){
+localStorage.setItem("members",JSON.stringify(members));
+localStorage.setItem("transactions",JSON.stringify(transactions));
+render();
+}
+
+function addMember(){
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+if(!name){alert("सदस्य का नाम लिखें");return;}
+members.push({id:Date.now(),name,phone});
+document.getElementById("name").value="";
+document.getElementById("phone").value="";
+save();
+alert("सदस्य जुड़ गया");
+}
+
+function addTransaction(){
+let id=Number(document.getElementById("member").value);
+let type=document.getElementById("type").value;
+let amount=Number(document.getElementById("amount").value);
+if(!id){alert("पहले सदस्य चुनें");return;}
+if(!amount||amount<=0){alert("सही राशि लिखें");return;}
+let member=members.find(m=>m.id===id);
+let current=transactions.filter(t=>t.id===id)
+.reduce((s,t)=>s+(t.type==="जमा"?t.amount:-t.amount),0);
+if(type==="निकासी"&&amount>current){
+alert("सदस्य के खाते में पर्याप्त राशि नहीं है");return;
+}
+transactions.unshift({
+id,type,amount,date:new Date().toLocaleString("hi-IN")
+});
+document.getElementById("amount").value="";
+save();
+alert("रिकॉर्ड सेव हो गया");
+}
+
+function render(){
+let total=transactions.filter(t=>t.type==="जमा").reduce((s,t)=>s+t.amount,0);
+let withdraw=transactions.filter(t=>t.type==="निकासी").reduce((s,t)=>s+t.amount,0);
+document.getElementById("total").innerText="₹"+total;
+document.getElementById("withdraw").innerText="₹"+withdraw;
+document.getElementById("balance").innerText="₹"+(total-withdraw);
+document.getElementById("count").innerText=members.length;
+
+let select=document.getElementById("member");
+let old=select.value;
+select.innerHTML='<option value="">सदस्य चुनें</option>';
+members.forEach(m=>{
+let o=document.createElement("option");
+o.value=m.id;o.textContent=m.name;
+select.appendChild(o);
+});
+select.value=old;
+
+document.getElementById("members").innerHTML=members.length?
+members.map((m,i)=>`<div class="item">${i+1}. ${escapeHTML(m.name)}<br><span class="small">${escapeHTML(m.phone||"")}</span></div>`).join("")
+:"अभी कोई सदस्य नहीं है।";
+
+document.getElementById("history").innerHTML=transactions.length?
+transactions.map(t=>{
+let m=members.find(x=>x.id===t.id);
+return `<div class="item"><b>${escapeHTML(m?m.name:"अज्ञात सदस्य")}</b><br>${t.type}: ₹${t.amount}<br><span class="small">${escapeHTML(t.date)}</span></div>`;
+}).join("")
+:"अभी कोई रिकॉर्ड नहीं है।";
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+render();
+</script>
+</body>
+</html>
