@@ -1,0 +1,12 @@
+{
+  "id": "/Birsha-Bheem-sena-bachat-khata/",
+  "name": "Birsha Bheem Sena Bachat Khata",
+  "short_name": "Bheem Bachat",
+  "description": "Birsha Bheem Sena Bachat Khata App",
+  "start_url": "/Birsha-Bheem-sena-bachat-khata/",
+  "scope": "/Birsha-Bheem-sena-bachat-khata/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#176B43",
+  "icons": []
+}
