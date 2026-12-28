@@ -1,3 +1,4 @@
+
 {
   "id": "/Birsha-Bheem-sena-bachat-khata/",
   "name": "Birsha Bheem Sena Bachat Khata",
@@ -8,5 +9,18 @@
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#176B43",
-  "icons": []
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
