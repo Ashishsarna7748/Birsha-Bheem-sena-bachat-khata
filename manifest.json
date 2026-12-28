@@ -1,23 +1,23 @@
 
 {
-  "id": "/Birsha-Bheem-sena-bachat-khata/",
+  "id": "./",
   "name": "Birsha Bheem Sena Bachat Khata",
   "short_name": "Bheem Bachat",
   "description": "Birsha Bheem Sena Bachat Khata App",
-  "start_url": "/Birsha-Bheem-sena-bachat-khata/",
-  "scope": "/Birsha-Bheem-sena-bachat-khata/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#176B43",
   "icons": [
     {
-      "src": "/Birsha-Bheem-sena-bachat-khata/192.png",
+      "src": "./192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Birsha-Bheem-sena-bachat-khata/512.png",
+      "src": "./512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
